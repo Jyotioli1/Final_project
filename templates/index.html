@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="../static/css/index_style.css">
+  </head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top custome bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand text-uppercase" href="#">SKYLINE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarScroll">
+        <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+          <li class="nav-item">
+            <a class="nav-link active text-uppercase px-3" aria-current="page" href="#">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"></a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-uppercase px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Product
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Action</a></li>
+              <li><a class="dropdown-item" href="#">Another action</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-uppercase px-1" href="#">Notice</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <a href="{%url 'login' %}">
+          <button type="button" class="btn btn-outline-success" type="submit">Login</button></a>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+      <div id="carouselExampleDark" class="carousel carousel-dark slide">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <div class="carousel-item active" data-bs-interval="10000">
+            <img src="../static/asset/kp.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <h5><b>Makes Your Health</b></h5>
+              <h5><b>Better Will Makes</b></h5>
+                <h5><b>Us Better</b></h5>
+              <p>This open to everyday and provide primary healthcare.</p>
+              <a href="{%url 'signup'%}"><button class="btn btn-danger btn-lg">Order now</button>               
+            </div>
+          </div>
+          <div class="carousel-item" data-bs-interval="2000">
+            <img src="../static/asset/pk.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <a href="{%url 'signup'%}"><button class="btn btn-danger btn-lg">Order now</button>         
+            </div>
+          </div>
+          <div class="carousel-item" data-bs-interval="2000">
+            <img src="../static/asset/pi.jpg" class="d-block w-100" alt="...">
+            <div class="carousel-caption d-none d-md-block">
+              <a href"{%url 'signup'%}"><button class="btn btn-danger btn-lg">Order now</button>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-md-8">
+            <div class="jumbotron px-4">
+              <h1 class="display-4">Hello, world!</h1>
+              <p class="lead">We are connecting every independent retails pharmacy together on our platform. The goal is to effectively build a diagnostics and preventive healthcare system for Nepal.</p>
+              <hr class="my-4">
+              <p>We are providing our service for all medical.Our main focus to help you to give you proper medicine to your home as your instruction.</p>
+              <p class="lead">
+                <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+          <div class="card" style="width: 18rem;">
+            <img src="../static/asset/d.jpg" class="card-img-top" alt="...">
+            <div class="card-body">
+              <h5 class="card-title">Card title</h5>
+              <p class="card-text">Caring for health and caring for you.</p>
+              <a href="#" class="btn btn-primary">Go somewhere</a>
+            </div>
+          </div>
+        </div>
+      
+        <div class="container">
+          <div class="row row-cols-1 row-cols-md-3 g-4 py-4">
+            <div class="col">
+              <div class="card h-100 shadow p-3 mb-5 bg-body-tertiary rounded border border-top-0">
+              <img src="../static/asset/2.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+              </div>
+              <div class="card-footer">
+                <small class="btn btn-primary btn-lg" href="#" role="button">Last updated 3 mins ago</small>
+              </div>
+          </div>
+        </div>
+
+            <div class="col">
+              <div class="card h-10 shadow p-3 mb-5 bg-body-tertiary rounded border border-top-0">
+              <img src="../static/asset/1.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
+              </div>
+              <div class="card-footer">
+                <small class="btn btn-primary btn-lg" href="#" role="button">Last updated 3 mins ago</small>
+              </div>
+            </div>
+            </div>
+
+            <div class="col">
+              <div class="card h-10 shadow p-3 mb-5 bg-body-tertiary rounded border border-top-0">
+              <img src="../static/asset/3.jpg" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">Card title</h5>
+                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
+              </div>
+              <div class="card-footer">
+                <small class="btn btn-primary btn-lg" href="#" role="button">Last updated 3 mins ago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="../static/js/jquery-3.7.1.slim.min.js"></script>
+<script src="../static/js/popper.js"></script>
+<script src="../static/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/index_style.js"></script>
+</body>
+</html>

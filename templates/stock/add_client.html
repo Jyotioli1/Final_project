@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% block body %}
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6"><h3 class="mb-0">add_client</h3></div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-end">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">add_client</li>
+            </ol>
+          </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+  </div>
+  <div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">  
+      <!--begin::Row-->
+      <div class="row">
+        <div class ="col-md-1"></div>
+        <div class ="col-md-10">
+          {% if form.errors or form.non_field_errors %}
+          <div class="alert alert.danger alert-dismissible fade show" role="alert">
+            <strong>Error!</strong> Please correct the following:
+            <ul class="mb-0">
+
+              {% for error in form.non_field_error %}
+              <li>{{ error }}</li>
+              {% endfor %}
+              {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+              <li>{{ field|title }}: {{ error }}</li>
+              {% endfor %}
+              {% endfor %}
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismissible="alert" aria-label="Close"></button>
+          </div>
+          {% endif %}
+          <form class="row g-3 needs-validation" novalidate method='POST', action="{% url 'add_client'%}" enctype="multipart/form-data"novalidate>
+            {% csrf_token %}
+            <div class="col-md-4">
+              <label for="id_Client_name" class="form-label">Client name</label>
+             {{form.Client_name}}
+
+              <div class="invalid-feedback">
+                {% if form.Client_name.errors%}
+                {% for error in form.Client_name.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide name (3-50 characters, letters only).
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label for="id_Email" class="form-label">Email</label>
+               <div class="input-group has-validation">
+              <span class="input-group-text" id="inputGroupPrepend">@</span>
+              {{form.Email}}
+
+              <div class="invalid-feedback">
+                {% if form.Email.errors%}
+                {% for error in form.Email.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide email.
+                {% endif %}
+              </div>
+            </div>
+            </div>
+            <div class="col-md-4">
+              <label for="id_Address" class="form-label">Address</label>
+              <div class="input-group has-validation">
+                {{form.Address}}
+                
+                <div class="invalid-feedback">
+                  {% if form.Address.errors%}
+                {% for error in form.Address.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide address.
+                {% endif %}
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="id_Phone_no" class="form-label">Phone_no</label>
+               <div class="input-group has-validation">
+              <span class="input-group-text" id="inputGroupPrepend">+977</span>
+              {{form.Phone_no}}
+
+              <div class="invalid-feedback">
+                {% if form.Phone_no.errors%}
+                {% for error in form.Phone_no.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide phone number (9-15 digits).
+                {% endif %}
+               
+              </div>
+            </div>
+            </div>
+            <div class="col-md-3">
+              <label for="validationCustom04" class="form-label">Gender</label>
+               {{form.Gender}}
+              
+              <div class="invalid-feedback">
+                Please select a valid state.
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="id_Date" class="form-label">Date</label>
+              {{form.Date}}
+
+              <div class="invalid-feedback">
+                {% if form.Date.errors%}
+                {% for error in form.Date.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide date.
+                {% endif %}
+              </div>
+            </div>
+           
+            
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                <label class="form-check-label" for="invalidCheck">
+                  Agree to terms and conditions
+                </label>
+                <div class="invalid-feedback">
+                  You must agree before submitting.
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">
+               <i class="bi bi-person-plus me-1"></i> Customer Register
+              </button>
+              <button class="btn btn-outline-secondary" type="reset">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class ="col-md-1"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+}) ()
+</script>
+
+
+{% endblock %}

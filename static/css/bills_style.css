@@ -1,0 +1,98 @@
+ body {
+            background-color: #e0f7ff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            color: #003366;
+        }
+
+        #logo {
+            display: block;
+            margin: 0 auto;
+            height: 80px;
+        }
+
+        h2, p {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        #billDetails {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            background: #cceeff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        #billDetails .left, #billDetails .right {
+            width: 48%;
+        }
+
+        #billTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+        }
+
+        #billTable th, #billTable td {
+            border: 1px solid #007acc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        #billTable th {
+            background-color: #b3e0ff;
+            color: #003366;
+        }
+
+        #billTable tfoot td {
+            font-weight: bold;
+            background-color: #d9f2ff;
+        }
+
+        #billTable tbody tr:nth-child(odd) {
+            background-color: #f0faff;
+        }
+
+        #billTable tbody tr:nth-child(even) {
+            background-color: #e0f4ff;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background-color: #e0f7ff !important;
+                color: #000 !important;
+            }
+
+            #billDetails, #billTable th, #billTable tfoot td {
+                background-color: #b3e0ff !important;
+                color: #003366 !important;
+            }
+
+            #billTable td {
+                border: 1px solid #007acc !important;
+            }
+
+            #billTable tbody tr:nth-child(odd) {
+                background-color: #f0faff !important;
+            }
+
+            #billTable tbody tr:nth-child(even) {
+                background-color: #e0f4ff !important;
+            }
+
+            button, #billingForm {
+                display: none !important;
+            }
+        }

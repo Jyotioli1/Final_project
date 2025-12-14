@@ -1,0 +1,9 @@
+body {
+    background-color: #f8f9fa;
+}
+.container {
+    max-width: 900px;
+}
+.bg-primary {
+    background-color: #007bff !important;
+}

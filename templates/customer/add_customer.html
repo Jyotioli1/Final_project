@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block body %}
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6"><h3 class="mb-0">add_medicine</h3></div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-end">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">add_medicine</li>
+            </ol>
+          </div>
+        </div>
+        <!--end::Row-->
+    </div>
+    <!--end::Container-->
+  </div>
+  <div class="app-content">
+    <!--begin::Container-->
+    <div class="container-fluid">  
+      <!--begin::Row-->
+      <div class="row">
+        <div class ="col-md-1"></div>
+        <div class ="col-md-10">
+          {% if form.errors or form.non_field_errors %}
+          <div class="alert alert.danger alert-dismissible fade show" role="alert">
+            <strong>Error!</strong> Please correct the following:
+            <ul class="mb-0">
+
+              {% for error in form.non_field_error %}
+              <li>{{ error }}</li>
+              {% endfor %}
+              {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+              <li>{{ field|title }}: {{ error }}</li>
+              {% endfor %}
+              {% endfor %}
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismissible="alert" aria-label="Close"></button>
+          </div>
+          {% endif %}
+
+          <form class="row g-3 needs-validation" novalidate method='POST', action="{% url 'add_medicine'%}" enctype="multipart/form"novalidate>
+            {% csrf_token %}
+
+            <div class="col-md-4">
+              <label for="id_Medicine_name" class="form-label">Medicine name</label>
+              {{form.Medicine_name}}
+              
+              <div class="invalid-feedback">
+                {% if form.Medicine_name.errors%}
+                {% for error in form.Medicine_name.errors %}
+                {{ error }}
+                {% endfor %}
+                {% else %}
+                Please provide a valide name (3-12 characters, letters only).
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label for="id_form" class="form-label">Form</label>
+              {{form.Form}}
+              
+              <div class="invalid-feedback">
+                {% if form.Form.errors %}
+                {% for error in form.Form.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please provide a valide form.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-4">
+              <label for="id_Strength" class="form-label">Strength</label>
+              <div class="input-group has-validation">
+                
+                {{form.Strength}}
+               
+                <div class="invalid-feedback">
+                  {% if form.Strength.errors %}
+                {% for error in form.Strength.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                  Please provide valid strength.
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="id_Quantity_stock" class="form-label">Quantity_stock</label>
+              {{form.Quantity_stock}}
+              
+              <div class="invalid-feedback">
+                {% if form.Quantity_stock.errors%}
+                {% for error in form.Quantity_stock.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please provide a valid Quantity_stock.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="id_Batch_no" class="form-label">Batch_no</label>
+              {{form.Batch_no}}
+              
+              <div class="invalid-feedback">
+                {% if form.Batch_no.errors%}
+                {% for error in form.Batch_no.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please select a valid batch number.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="id_Unit_price" class="form-label">Unit_price</label>
+              {{form.Unit_price}}
+              
+              <div class="invalid-feedback">
+                {% if form.Unite_price.errors%}
+                {% for error in form.Unite_price.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please provide a valid unite price.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="id_Expiry_date" class="form-label">Expiry_date</label>
+              {{form.Expiry_date}}
+              
+              <div class="invalid-feedback">
+                {% if form.Expiry_date.errors%}
+                {% for error in form.Expiry_date.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please provide a valid expiry date.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="id_Supplier_name" class="form-label">Supplier_name</label>
+              {{form.Supplier_name}}
+              
+              <div class="invalid-feedback">
+                {% if form.Supplier_name.errors%}
+                {% for error in form.Supplier_name.errors %}
+                {{ error }}
+                {% endfor %}
+              {% else %}
+                Please provide a valid supplier name.
+                {% endif %}
+              </div>
+            </div>
+            <div class="col-md-3">
+              <label for="validationCustom04" class="form-label">Location</label>
+              
+              {{form.Location}}
+              <div class="invalid-feedback">
+                Please select a valid state.
+              </div>
+            </div>
+            
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                <label class="form-check-label" for="invalidCheck">
+                  Agree to terms and conditions
+                </label>
+                <div class="invalid-feedback">
+                  You must agree before submitting.
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary" type="submit">
+                <i class="bi bi-prescription2"></i> Stock Register
+              </button>
+              <button class="btn btn-outline-secondary" type="reset">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class ="col-md-1"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+
+        form.classList.add('was-validated')
+      }, false)
+    })
+}) ()
+</script>
+
+{% endblock %}

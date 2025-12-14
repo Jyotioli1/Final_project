@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block body %}
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6"><h3 class="mb-0">Display client</h3></div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-end">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Display cilent</li>
+            </ol>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-md-0"></div>
+        <div class="col-md-12">
+            <table class="table table-hover" >
+            <thead>
+                <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Client_name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Address</th>
+                <th scope="col">Phone_no</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Date</th>
+                
+            </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>{{ dc_data.id}}</td>
+                    <td>{{dc_data.Client_name}}</td>
+                    <td>{{dc_data.Email}}</td>
+                    <td>{{dc_data.Address}}</td>
+                    <td>{{dc_data.Phone_no}}</td>
+                    <td>{{dc_data.Gender}}</td>
+                    <td>{{dc_data.Date}}</td>
+                     
+                </tr>
+               
+            </tbody>
+        </table>
+        </div>
+        <div class="col-md-0"></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,422 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+<style>
+   body {
+            background-color: #e0f7ff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            color: #003366;
+        }
+
+        #logo {
+            display: block;
+            margin: 0 auto;
+            height: 80px;
+        }
+
+        h2, p {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        #billDetails {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            background: #cceeff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        #billDetails .left, #billDetails .right {
+            width: 48%;
+        }
+
+        #billTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+        }
+
+        #billTable th, #billTable td {
+            border: 1px solid #007acc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        #billTable th {
+            background-color: #b3e0ff;
+            color: #003366;
+        }
+
+        #billTable tfoot td {
+            font-weight: bold;
+            background-color: #d9f2ff;
+        }
+
+        #billTable tbody tr:nth-child(odd) {
+            background-color: #f0faff;
+        }
+
+        #billTable tbody tr:nth-child(even) {
+            background-color: #e0f4ff;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background-color: #e0f7ff !important;
+                color: #000 !important;
+            }
+
+            #billDetails, #billTable th, #billTable tfoot td {
+                background-color: #b3e0ff !important;
+                color: #003366 !important;
+            }
+
+            #billTable td {
+                border: 1px solid #007acc !important;
+            }
+
+            #billTable tbody tr:nth-child(odd) {
+                background-color: #f0faff !important;
+            }
+
+            #billTable tbody tr:nth-child(even) {
+                background-color: #e0f4ff !important;
+            }
+
+            button, #billingForm {
+                display: none !important;
+            }
+        }
+</style>
+<!--begin::App Main-->
+<main class="app-main">
+  <!--begin::App Content Header-->
+  <div class="app-content-header" >
+    <!--begin::Container-->
+    <div class="container-fluid">
+      <!--begin::Row-->
+      <div class="row">
+        <div class="col-sm-6"><h3 class="mb-0">Pharmax</h3></div>
+        <div class="col-sm-6">
+          <ol class="breadcrumb float-sm-end">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Pharmax</li>
+          </ol>
+        </div>
+      </div>
+
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="card mb-4">
+                
+                  <div class="card-body">
+                    <div class="d-flex">
+                      <p class="d-flex flex-column">
+                        <span class="fw-bold fs-5">920</span> <span>Visitors Over Time</span>
+                      </p>
+                      <p class="ms-auto d-flex flex-column text-end">
+                        <span class="text-success"> <i class="bi bi-arrow-up"></i> 13.5% </span>
+                        <span class="text-secondary">Since last week</span>
+                      </p>
+                    </div>
+                    <!-- /.d-flex -->
+                   <div class="card-body table-responsive p-0">
+                    <table class="table table-striped align-middle">
+                      <thead>
+                        <tr>
+                          <th>Medicine</th>
+                          <th>Price</th>
+                          <th>Sales</th>
+                          <th>More</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <img
+                              src="{%static 'asset/default-150x150.png'%}"
+                              alt="Product 1"
+                              class="rounded-circle img-size-32 me-2"
+                            />
+                            Paracetamol
+                          </td>
+                          <td>RS. 2000</td>
+                          <td>
+                            <small class="text-success me-1">
+                              <i class="bi bi-arrow-up"></i>
+                              12%
+                            </small>
+                            11,000 Sold
+                          </td>
+                          <td>
+                            <a href="#" class="text-secondary"> <i class="bi bi-search"></i> </a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <img
+                              src="{%static 'asset/default-150x150.png'%}"
+                              alt="Product 1"
+                              class="rounded-circle img-size-32 me-2"
+                            />
+                            Amoxicillin
+                          </td>
+                          <td>RS. 100</td>
+                          <td>
+                            <small class="text-info me-1">
+                              <i class="bi bi-arrow-down"></i>
+                              0.4%
+                            </small>
+                            122,124 Sold
+                          </td>
+                          <td>
+                            <a href="#" class="text-secondary"> <i class="bi bi-search"></i> </a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <img
+                              src="{%static 'asset/default-150x150.png'%}"
+                              alt="Product 1"
+                              class="rounded-circle img-size-32 me-2"
+                            />
+                            Cough Syrup
+                          </td>
+                          <td>RS. 500</td>
+                          <td>
+                            <small class="text-danger me-1">
+                              <i class="bi bi-arrow-down"></i>
+                              4%
+                            </small>
+                            198 Sold
+                          </td>
+                          <td>
+                            <a href="#" class="text-secondary"> <i class="bi bi-search"></i> </a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <img
+                              src="{%static 'asset/default-150x150.png'%}"
+                              alt="Product 1"
+                              class="rounded-circle img-size-32 me-2"
+                            />
+                            Insulin
+                            <span class="badge text-bg-danger">NEW</span>
+                          </td>
+                          <td>RS. 800</td>
+                          <td>
+                            <small class="text-success me-1">
+                              <i class="bi bi-arrow-up"></i>
+                              55%
+                            </small>
+                            83 Sold
+                          </td>
+                          <td>
+                            <a href="#" class="text-secondary"> <i class="bi bi-search"></i> </a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                    <div class="d-flex flex-row justify-content-end">
+                      <span class="me-2">
+                        <i class="bi bi-square-fill text-primary"></i> This Week
+                      </span>
+                      <span> <i class="bi bi-square-fill text-secondary"></i> Last Week </span>
+                    </div>
+                  </div>
+                </div>
+                <!-- /.card -->
+               
+                <!-- /.card -->
+              </div>
+           
+              <!-- /.col-md-6 -->
+              
+              <!-- /.col-md-6 -->
+            </div>
+               <div class="row">
+            <div class="col-md-2"></div>
+            <div class="col-md-8">
+                
+                <img id="logo" src="../static/asset/0.png" class="img-thumbnail" alt="Skyline Medicine Store Logo" style="background-color: #b3e0ff; padding: 10px; border-radius: 10px;">
+
+    <h2>Skyline Medicine Store</h2>
+    <p><strong>Organization:</strong> Skyline Medicine Store | <strong>PAN No:</strong> ABCDE1234F</p>
+
+    <form id="billingForm">
+        <div class="form-group">
+            <label for="billNo">Bill No:</label>
+            <input type="text" id="billNo" required placeholder="Enter Bill No">
+        </div>
+        <div class="form-group">
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName" required placeholder="Enter Customer Name">
+        </div>
+        <div class="form-group">
+            <label for="medicine">Medicine:</label>
+            <select id="medicine" onchange="updateFields()">
+                <option value="Paracetamol">Paracetamol</option>
+                <option value="Ibuprofen">Ibuprofen</option>
+                <option value="Amoxicillin">Amoxicillin</option>
+                <option value="Ciprofloxacin">Ciprofloxacin</option>
+                <option value="Metformin">Metformin</option>
+                <option value="Cetirizine">Cetirizine</option>
+                <option value="Azithromycin">Azithromycin</option>
+                <option value="Omeprazole">Omeprazole</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="strength">Strength:</label>
+            <input type="text" id="strength" disabled>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" min="1" value="1">
+        </div>
+        <div class="form-group">
+            <label for="stock">Available Stock:</label>
+            <input type="text" id="stock" disabled value="100">
+        </div>
+
+        <button type="button" onclick="addToBill()">Add</button>
+        <button type="reset" onclick="clearBill()">Reset</button>
+        <button type="button" onclick="window.print()">Print</button>
+    </form>
+
+    <div id="billDetails">
+        <div class="left">
+            <p><strong>Customer Name:</strong> <span id="displayCustomerName"></span></p>
+            <p><strong>Bill No:</strong> <span id="displayBillNo"></span></p>
+        </div>
+        <div class="right" style="text-align: right;">
+            <p><strong>Date:</strong> <span id="displayDate"></span></p>
+            <p><strong>Phone No:</strong> <span id="storePhone">+91-9876543210</span></p>
+        </div>
+    </div>
+
+    <div id="billSection">
+        <table id="billTable">
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Strength</th>
+                    <th>Quantity</th>
+                    <th>Price (Rs)</th>
+                    <th>Total Price (Rs)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Items added here -->
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4">Grand Total</td>
+                    <td id="grandTotalCell">Rs 0</td>
+                </tr>
+                <tr>
+                    <td colspan="4">Discount (10%)</td>
+                    <td id="discountCell">Rs 0</td>
+                </tr>
+                <tr>
+                    <td colspan="4">Final Amount</td>
+                    <td id="finalAmountCell">Rs 0</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <script>const medicineData = {
+            "Paracetamol": { strength: "500mg", price: 20 },
+            "Ibuprofen": { strength: "400mg", price: 25 },
+            "Amoxicillin": { strength: "250mg", price: 30 },
+            "Ciprofloxacin": { strength: "500mg", price: 35 },
+            "Metformin": { strength: "500mg", price: 15 },
+            "Cetirizine": { strength: "10mg", price: 10 },
+            "Azithromycin": { strength: "500mg", price: 40 },
+            "Omeprazole": { strength: "20mg", price: 12 }
+        };
+
+        let grandTotal = 0;
+
+        function updateFields() {
+            const selected = document.getElementById('medicine').value;
+            document.getElementById('strength').value = medicineData[selected].strength;
+        }
+
+        function addToBill() {
+            const medicine = document.getElementById('medicine').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const price = medicineData[medicine].price;
+            const strength = medicineData[medicine].strength;
+            const totalPrice = price * quantity;
+
+            const tbody = document.querySelector('#billTable tbody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${medicine}</td>
+                <td>${strength}</td>
+                <td>${quantity}</td>
+                <td>${price}</td>
+                <td>${totalPrice}</td>
+            `;
+            tbody.appendChild(row);
+
+            grandTotal += totalPrice;
+            updateTotals();
+
+            document.getElementById('displayCustomerName').innerText = document.getElementById('customerName').value;
+            document.getElementById('displayBillNo').innerText = document.getElementById('billNo').value;
+            document.getElementById('displayDate').innerText = new Date().toLocaleDateString();
+        }
+
+        function updateTotals() {
+            const discount = grandTotal * 0.10;
+            const finalAmount = grandTotal - discount;
+
+            document.getElementById('grandTotalCell').innerText = `Rs ${grandTotal.toFixed(2)}`;
+            document.getElementById('discountCell').innerText = `Rs ${discount.toFixed(2)}`;
+            document.getElementById('finalAmountCell').innerText = `Rs ${finalAmount.toFixed(2)}`;
+        }
+
+        function clearBill() {
+            document.querySelector('#billTable tbody').innerHTML = '';
+            grandTotal = 0;
+            updateTotals();
+            document.getElementById('displayCustomerName').innerText = '';
+            document.getElementById('displayBillNo').innerText = '';
+            document.getElementById('displayDate').innerText = '';
+        }</script>
+            </div>
+            <div class="col-md-2"></div>
+        </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      {% endblock  %}
+      

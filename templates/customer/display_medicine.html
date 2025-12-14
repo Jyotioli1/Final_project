@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block body %}
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+      <!--begin::Container-->
+      <div class="container-fluid">
+        <!--begin::Row-->
+        <div class="row">
+          <div class="col-sm-6"><h3 class="mb-0">Display medicine</h3></div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-end">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Display medicine</li>
+            </ol>
+          </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-md-0"></div>
+        <div class="col-md-12">
+            <table class="table table-hover" >
+            <thead>
+                <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Medicine_name</th>
+                <th scope="col">Form</th>
+                <th scope="col">Strength</th>
+                <th scope="col">Quantity_stock</th>
+                <th scope="col">Batch_no</th>
+                <th scope="col">Unit_price</th>
+                <th scope="col">Expiry_date</th>
+                <th scope="col">Supplier_name</th>
+                <th scope="col">Location</th>
+                
+            </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td>{{ dm_data.id}}</td>
+                    <td>{{dm_data.Medicine_name}}</td>
+                    <td>{{dm_data.Form}}</td>
+                    <td>{{dm_data.Strength}}</td>
+                    <td>{{dm_data.Quantity_stock}}</td>
+                    <td>{{dm_data.Batch_no}}</td>
+                    <td>{{dm_data.Unit_price}}</td>
+                    <td>{{dm_data.Expiry_date}}</td>
+                    <td>{{dm_data.Supplier_name}}</td>
+                    <td>{{dm_data.Location}}</td>
+                    
+                     
+                </tr>
+               
+            </tbody>
+        </table>
+        </div>
+        <div class="col-md-0"></div>
+    </div>
+</div>
+{% endblock %}

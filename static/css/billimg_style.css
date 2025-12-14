@@ -1,0 +1,87 @@
+ body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 200px;
+            padding: 6px 8px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        #billSection {
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        #grandTotal {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            text-align: right;
+        }
+
+        #billDetails {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+
+        #billDetails .right {
+            text-align: right;
+        }
+
+        /* Print style: hide form and buttons */
+        @media print {
+            form, button, #billingForm, h2 {
+                display: none;
+            }
+
+            body {
+                background: white;
+                margin: 0;
+                padding: 0;
+            }
+        }

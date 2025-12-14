@@ -1,0 +1,9 @@
+.custome{
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: rgb(216, 109, 8);
+}
+.carousel-caption {
+  top: 35%;
+  text-align: end;
+}
